@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="Create a brand identity in .45branding, from public reference research and sketch review to approved production artwork.">
+  <meta name="theme-color" content="#161313">
+  <meta property="og:title" content=".45branding · Identity studio">
+  <meta property="og:description" content="An AI identity studio with visible research, sketching and review.">
+  <title>.45branding · Identity studio</title>
+  <link rel="preload" href="/branding-italiana.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/branding.css">
+  <script src="/session.js" defer></script>
+  <script src="/branding.js" defer></script>
+</head>
+<body id="top">
+<header class="frame open-header"><a class="brand" href="/branding">.45branding Open</a><p>Self-hosted identity workspace</p></header>
+<main>
+    <section class="workspace section" aria-labelledby="project-heading" data-motion-entry="studio">
+      <div class="frame">
+        <div class="section-head"><h2 id="project-heading" tabindex="-1">Project studio</h2>
+          <div class="project-picker"><label for="projects">Open project</label><div class="field-control"><select id="projects"><option value="">New project</option></select></div></div>
+        </div>
+        <ol id="progress" class="progress" aria-label="Project progression">
+          <li><i aria-hidden="true"></i><span>Brief</span></li><li><i aria-hidden="true"></i><span>Research</span></li>
+          <li><i aria-hidden="true"></i><span>Ideation &amp; sketching</span></li><li><i aria-hidden="true"></i><span>Review</span></li>
+          <li><i aria-hidden="true"></i><span>Handoff</span></li>
+        </ol>
+        <div class="studio-activity">
+          <span id="activity-indicator" class="activity-drop" aria-hidden="true" hidden></span>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
+        <p id="feedback" role="status" class="feedback" hidden></p>
+        <form id="brief-form" class="brief panel" data-motion-entry="panel">
+          <div class="intro"><h3>The brief</h3><p id="connection"></p></div>
+          <section class="brief-group brief-direction" aria-labelledby="brief-direction-title">
+            <h4 id="brief-direction-title">Brand direction</h4>
+            <div class="field-pair">
+              <div><label for="brand">Brand name</label><div class="field-control"><input id="brand" maxlength="120" placeholder="Your brand name" required></div></div>
+              <div><label for="mark-type">Logo format</label><div class="field-control"><select id="mark-type">
+                <option value="">Explore formats from the brief</option><option value="wordmark">Wordmark · exact brand name</option>
+                <option value="icon">Symbol only · no lettering</option><option value="monogram">Monogram · initials or numerals</option>
+                <option value="combination">Symbol and brand name</option>
+              </select></div></div>
+            </div>
+            <div id="letters-field" hidden><label for="letters">Exact characters, including punctuation</label><div class="field-control"><input id="letters" maxlength="120" placeholder="Your initials"></div></div>
+            <div><label for="topic">Public research topic</label><div class="field-control"><input id="topic" maxlength="500" placeholder="A public topic for research" aria-describedby="public-hint" required></div><small id="public-hint">Only this topic goes into public search.</small></div>
+            <div><label for="brief">What should the identity communicate?</label><div class="field-control"><textarea id="brief" rows="4" maxlength="3500" placeholder="Audience, positioning, languages, where it will appear, and what to avoid." required></textarea></div></div>
+          </section>
+          <section class="brief-group brief-creative" aria-labelledby="brief-creative-title">
+            <h4 id="brief-creative-title">Creative input</h4>
+            <section class="type-lab" id="typeface-choices" aria-labelledby="typeface-title">
+              <h5 id="typeface-title">Typeface choices <small>(optional)</small></h5>
+              <p class="type-hint">Choose a face for the wordmark, headings, or body copy. You can mix the free library with your own fonts.</p>
+              <div class="type-roles">
+                <div><label for="preferred-font">Wordmark</label><div class="field-control"><select id="preferred-font" data-font-role="logo"><option value="">Let the studio explore</option></select></div></div>
+                <div><label for="heading-font">Headings</label><div class="field-control"><select id="heading-font" data-font-role="heading"><option value="">Let the studio explore</option></select></div></div>
+                <div><label for="body-font">Body copy</label><div class="field-control"><select id="body-font" data-font-role="body"><option value="">Let the studio explore</option></select></div></div>
+              </div>
+              <div class="type-specimen" id="type-specimen" hidden>
+                <p id="font-preview" class="font-preview" hidden></p>
+                <p id="heading-preview" class="heading-preview" hidden>The way we work</p>
+                <p id="body-preview" class="body-preview" hidden>A short line of body copy to check how the typefaces read together.</p>
+              </div>
+              <div class="type-pairings" id="type-pairings" hidden>
+                <button class="button ghost" type="button" data-font-pair="Syne|Bricolage Grotesque|Manrope">Try a bold pairing</button>
+                <button class="button ghost" type="button" data-font-pair="Fraunces|Instrument Serif|DM Sans">Try an editorial pairing</button>
+              </div>
+              <div class="type-resources">
+                <div class="font-upload">
+                  <div class="font-picker">
+                    <label class="button ghost" for="font-files">Upload your fonts <span aria-hidden="true">+</span></label>
+                    <input type="file" id="font-files" multiple accept=".ttf,.otf,font/ttf,font/otf" aria-describedby="font-help">
+                  </div>
+                  <p id="font-help" class="type-hint">Up to three TTF or OTF files, 512 KB each. Files stay with this project.</p>
+                  <ul id="font-files-list" class="font-files-list" aria-label="Attached font files"></ul>
+                  <label class="font-permission" id="font-permission-label" hidden><input type="checkbox" id="font-permission">I have permission to share these files and use them for the intended project.</label>
+                  <p id="font-upload-status" class="type-hint" role="status"></p>
+                </div>
+                <details class="font-sources">
+                  <summary>Find more fonts</summary>
+                  <p id="font-license-copy">The built-in library uses the SIL Open Font License. Check the license for any font you bring from elsewhere.</p>
+                  <div class="font-links">
+                    <a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">Google Fonts ↗</a>
+                    <a href="https://www.fontsquirrel.com/" target="_blank" rel="noopener noreferrer">Font Squirrel ↗</a>
+                    <a href="https://openfontlicense.org/ofl-faq/" target="_blank" rel="noopener noreferrer">Open Font License ↗</a>
+                  </div>
+                  <div id="font-marketplaces" class="font-links" aria-label="Paid font marketplaces"></div>
+                  <p id="font-affiliate-disclosure" hidden>The studio operator may earn a commission if you buy through a link marked Affiliate.</p>
+                </details>
+              </div>
+            </section>
+            <div class="brief-extras">
+              <div><label for="client-idea">Ideas or comments <small>(optional)</small></label><div class="field-control"><textarea id="client-idea" rows="3" maxlength="1600" placeholder="A symbol, a material, a phrase, or a direction you want us to explore."></textarea></div></div>
+              <div class="reference" id="references-group" role="group" aria-labelledby="reference-label">
+                <p id="reference-label">Reference images <small>(optional)</small></p>
+                <div class="dropzone" id="dropzone">
+                  <label for="reference" class="button ghost">Choose images <span aria-hidden="true">+</span></label><input id="reference" type="file" accept="image/png,image/jpeg,image/webp" multiple aria-describedby="reference-help">
+                  <span>Drop images here or paste with Ctrl+V.</span>
+                </div>
+                <small id="reference-help">Up to 4 PNG, JPEG, or WebP images. Use artwork you can share with your configured model providers.</small>
+                <p id="reference-status" class="reference-status" role="status"></p><ul id="reference-list" class="reference-list" aria-label="Selected reference images"></ul>
+              </div>
+            </div>
+          </section>
+          <div class="brief-actions"><button class="button dark" id="create" type="submit">Save brief <span aria-hidden="true">→</span></button></div>
+        </form>
+        <div id="project" hidden>
+          <div class="panel project-summary">
+            <div><span id="project-mode" class="small"></span><h3 id="project-name"></h3><ul id="saved-brief" class="brief-summary"></ul></div>
+            <button class="button dark" id="run-project" type="button">Start research</button>
+          </div>
+          <section id="ideation-panel" class="panel ideation" aria-labelledby="ideation-title" data-motion-entry="panel">
+            <div class="ideation-heading">
+              <div><h3 id="ideation-title">The ideation session</h3><p id="ideation-status"></p></div>
+              <ul id="evidence-links" class="evidence-links" aria-label="Saved work"></ul>
+            </div>
+            <ol id="ideation-stages" class="ideation-stages"></ol>
+            <details id="research" class="research" hidden>
+              <summary>See searches, references, and applications</summary><p id="retrieved" class="small"></p>
+              <h4 id="queries-title" hidden>Search terms used</h4><ul id="queries"></ul>
+              <h4 id="suggestions-title" hidden>Pinterest search suggestions</h4><ul id="suggestions"></ul>
+              <div id="research-notes"></div>
+              <h4 id="citations-title" hidden>Source links</h4><ul id="citations"></ul>
+            </details>
+            <details id="design-intent" class="research" hidden>
+              <summary>See the design intent and subjects explored</summary><div id="intent-text"></div>
+            </details>
+            <details id="activity-history" class="research activity-history" hidden>
+              <summary>Activity history</summary><ol id="activity-events" aria-label="Activity, newest first"></ol>
+            </details>
+          </section>
+          <section id="canvas-area" class="concept-area" hidden aria-labelledby="canvas-title" data-motion-entry="panel">
+            <div class="section-head"><h3 id="canvas-title">Sketch canvas</h3><p id="sketch-score-note">Compare the saved iterations. Scores are model estimates.</p></div>
+            <div id="sketches" class="concept-grid"></div>
+          </section>
+          <section id="concept-area" class="concept-area" hidden aria-labelledby="concept-title" data-motion-entry="panel">
+            <div class="section-head"><h3 id="concept-title">Logo directions</h3></div><div id="concepts" class="concept-grid"></div>
+          </section>
+          <details id="new-direction" class="panel research" hidden>
+            <summary>Reject these directions and start over</summary>
+            <label for="new-direction-feedback">What should we rethink?</label>
+            <div class="field-control"><textarea id="new-direction-feedback" rows="2" maxlength="1200" placeholder=" "></textarea></div>
+            <button id="start-new-direction" class="button ghost" type="button">Start with a new idea</button>
+          </details>
+          <section id="delivery" class="panel delivery" hidden data-motion-entry="panel">
+            <div>
+              <h3>Approved kit</h3>
+              <ul class="delivery-contents">
+                <li><strong>Brand book and usage guidelines</strong><span>Print-ready HTML with the approved identity, palette, typography, and application rules.</span></li>
+                <li><strong>Editable artwork</strong><span>Approved SVG and an Illustrator script for preparing and checking native AI and EPS.</span></li>
+                <li><strong>Design evidence</strong><span>Logo rationale, research, saved sketches and basic placement checks for the approved direction.</span></li>
+              </ul>
+            </div>
+            <a id="download" class="button dark" download="branding-kit.zip">Download approved kit <span aria-hidden="true">↓</span></a>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="frame footer"><a href="#top">Back to top ↑</a><button id="sign-out" class="quiet" type="button" disabled>Sign out</button></footer>
+</body>
+</html>

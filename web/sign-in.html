@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Agent Builder</title>
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/mobile.css">
+  <link rel="preload" href="/branding.css" as="style">
+  <script src="/session.js" defer></script>
+  <script src="/sign-in.js" defer></script>
+</head>
+<body>
+  <header class="bar"><div class="phone-width bar-inner"><span class="brand">Agent Builder</span></div></header>
+  <main class="phone-width login">
+    <div class="login-art" id="login-art" aria-hidden="true" hidden></div>
+    <section class="box phone-panel" aria-labelledby="login-title">
+      <h1 id="login-title">Sign in</h1>
+      <p class="hint">Use the owner account for this workspace.</p>
+      <form id="login-form">
+        <div class="login-field">
+          <label for="username">Username</label>
+          <div class="field-control"><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" placeholder=" " required></div>
+        </div>
+        <div class="login-field">
+          <label for="password">Password</label>
+          <div class="field-control">
+            <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder=" " required>
+            <button class="password-visibility" id="password-visibility" type="button" aria-controls="password" aria-label="Show password" hidden>Show</button>
+          </div>
+        </div>
+        <button id="login-button" class="primary" type="submit"><span id="login-button-label">Sign in</span><span id="login-arrow" aria-hidden="true" hidden>↗</span></button>
+      </form>
+      <p id="feedback" class="feedback" role="status" hidden></p>
+    </section>
+  </main>
+</body>
+</html>
